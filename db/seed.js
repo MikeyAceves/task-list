@@ -9,5 +9,26 @@ await db.end();
 console.log("🌱 Database seeded.");
 
 async function seed() {
-  // TODO
+  const jack = await createUser({
+    userUsername: `jack`,
+    userPassword: `jack123`,
+  });
+
+  const jacksFirstTask = await createTask({
+    title: `run`,
+    done: false,
+    user_id: jack.id,
+  });
+
+  const jacksSecondTask = await createTask({
+    title: `gym`,
+    done: true,
+    user_id: jack.id,
+  });
+
+  const jacksThirdTask = await createTask({
+    title: `cooking`,
+    done: false,
+    user_id: jack.id,
+  });
 }
